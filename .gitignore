@@ -1,0 +1,13 @@
+# Dados de acesso do receptor (copie segredos_exemplo.h para segredos.h)
+segredos.h
+
+# PlatformIO e editores
+.pio/
+.vscode/
+
+# Dados exportados do InfluxDB
+dados/
+
+# Python
+__pycache__/
+*.pyc
