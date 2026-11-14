@@ -15,7 +15,8 @@ O sistema é **indicativo**. O PZEM-004T não é um analisador de qualidade de e
 |---|---|
 | `firmware/transmissor` | Firmware do transmissor, versão 3 (Heltec WiFi LoRa 32 V2 + PZEM-004T v3.0) |
 | `firmware/receptor` | Firmware do receptor, versão 6 (Heltec WiFi LoRa 32 V3) |
-| `scripts/exportar_influx.py` | Exporta do InfluxDB os dados de um período para CSV |
+| `scripts/exportar_influx.py` | Exporta do InfluxDB os dados de operação de um período para CSV (ensaio de campo E5) |
+| `scripts/exportar_e1.py` | Exporta do InfluxDB os dados do ensaio de injeção de anomalias (E1) |
 
 ## Hardware
 
@@ -72,6 +73,8 @@ python scripts/exportar_influx.py 2026-10-26T00:00:00Z 2026-11-02T00:00:00Z
 ```
 
 O script lê o host, a organização, o bucket e o token do InfluxDB do `segredos.h` do receptor. Ele grava as medidas `energia`, `sistema` e `janela_5min` em CSV na pasta `dados/`.
+
+Para o ensaio E1, use `scripts/exportar_e1.py` com o mesmo formato de datas. Ele grava as medidas `ensaio`, `ensaio_resultado`, `notificacao` e `sistema`.
 
 ## Versão
 
