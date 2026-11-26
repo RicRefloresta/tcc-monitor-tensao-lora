@@ -18,6 +18,10 @@ O sistema é **indicativo**. O PZEM-004T não é um analisador de qualidade de e
 | `scripts/exportar_influx.py` | Exporta do InfluxDB os dados de operação de um período para CSV (ensaio de campo E5) |
 | `scripts/exportar_e1.py` | Exporta do InfluxDB os dados do ensaio de injeção de anomalias (E1) |
 | `scripts/tabela_e1.py` | Calcula, a partir dos CSVs do E1, a taxa de acerto e os tempos por classe de alerta |
+| `scripts/analisar_e5.py` | Calcula, a partir dos CSVs do E5, as leituras de 10 minutos, DRP e DRC, os lotes, a PDR e os tempos de aquisição |
+| `scripts/verificar_drp_drc.py` | Verifica o cálculo de DRP e DRC com dados semissintéticos: injeta leituras precárias e críticas nas janelas do E5 e compara o cálculo do sistema com um cálculo independente exato (Seção 5.6 do TCC) |
+| `scripts/recontar_alertas_e5.py` | Simula o limite de uma mensagem do Telegram por minuto sobre os alertas do E5 e reconta as mensagens com os filtros propostos (Seção 5.5 do TCC) |
+| `scripts/analisar_e1_latencia.py` | Calcula a fração das notificações do E1 em até 10 s e lista as esperas mais longas da fila do receptor (Seção 5.3 do TCC) |
 
 ## Hardware
 
@@ -77,9 +81,22 @@ O script lê o host, a organização, o bucket e o token do InfluxDB do `segredo
 
 Para o ensaio E1, use `scripts/exportar_e1.py` com o mesmo formato de datas. Ele grava as medidas `ensaio`, `ensaio_resultado`, `notificacao` e `sistema`. Depois, `python scripts/tabela_e1.py` calcula a taxa de acerto, a mediana e o percentil 95 dos tempos por classe e grava `dados/e1_tabela.json`.
 
+## Análises da versão final
+
+Com os CSVs do E5 (26/10 a 02/11/2026) e do E1 (07/11/2026) na pasta `dados/`:
+
+```
+python scripts/analisar_e5.py
+python scripts/verificar_drp_drc.py
+python scripts/recontar_alertas_e5.py
+python scripts/analisar_e1_latencia.py
+```
+
+O `verificar_drp_drc.py` usa o numpy (`pip install numpy`); os demais usam só a biblioteca padrão do Python. Os dados exportados não fazem parte do repositório.
+
 ## Versão
 
-A tag `tcc3-v1.0` corresponde à versão descrita no TCC: transmissor versão 3 e receptor versão 6.
+A tag `tcc3-v1.0` corresponde à versão entregue para a defesa: transmissor versão 3 e receptor versão 6. A tag `tcc3-v1.1` corresponde à versão final do TCC, depois da defesa: os mesmos firmwares e os scripts de análise da versão final.
 
 ## Licença
 
